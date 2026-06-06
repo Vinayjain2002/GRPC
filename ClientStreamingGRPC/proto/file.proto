@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package file;
+
+service FileService {
+
+    rpc UploadFile(
+        stream FileChunk
+    )
+    returns (
+        UploadResponse
+    );
+
+}
+
+message FileChunk{
+    bytes chunk=1;
+}
+
+message UploadResponse{
+    string message= 1;
+}
